@@ -1,0 +1,7 @@
+{
+  "name": "Copy of UDAAN Service Discovery & Booking",
+  "description": "A comprehensive platform for discovering local services, booking slots with secure escrow payments, and managing vendor operations.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
