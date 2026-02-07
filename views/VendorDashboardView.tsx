@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { DASHBOARD_SCHEDULE } from '../constants';
+import Logo from '../components/Logo';
 
 const VendorDashboardView: React.FC = () => {
   return (
@@ -8,12 +9,9 @@ const VendorDashboardView: React.FC = () => {
       {/* Header */}
       <div className="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md px-4 pt-12 pb-4 flex items-center justify-between border-b border-primary/10">
         <div className="flex items-center gap-3">
-          <div className="size-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-            <span className="material-symbols-outlined text-primary text-2xl">storefront</span>
-          </div>
+          <Logo size={40} />
           <div>
-            <h1 className="text-sm font-medium text-primary/70 leading-none">UDAAN OS</h1>
-            {/* Fixed: Use className instead of class */}
+            <h1 className="text-[10px] font-black text-primary/70 leading-none uppercase tracking-widest">UDAAN OS</h1>
             <p className="text-lg font-bold leading-tight">Vendor Dashboard</p>
           </div>
         </div>

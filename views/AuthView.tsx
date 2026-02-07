@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import Logo from '../components/Logo';
 
 interface AuthViewProps {
   onLogin: (user: { name: string; email: string; avatar: string }) => void;
@@ -29,11 +30,11 @@ const AuthView: React.FC<AuthViewProps> = ({ onLogin }) => {
 
       <div className="w-full max-w-md z-10 text-center">
         <div className="mb-8 flex flex-col items-center">
-          <div className="size-20 bg-primary/20 rounded-3xl flex items-center justify-center border border-primary/30 mb-4 shadow-2xl shadow-primary/20">
-            <span className="material-symbols-outlined text-primary text-5xl font-bold">flight_takeoff</span>
+          <div className="mb-4">
+            <Logo size={100} />
           </div>
-          <h1 className="text-4xl font-black tracking-tighter text-white mb-2">UDAAN</h1>
-          <p className="text-slate-400 font-medium">Elevate your service discovery experience</p>
+          <h1 className="text-4xl font-black tracking-tighter text-white mb-2">UD<span className="text-primary">↑</span>AN</h1>
+          <p className="text-slate-400 font-medium tracking-tight">Elevate your service discovery experience</p>
         </div>
 
         <div className="bg-card-dark/50 backdrop-blur-xl border border-border-dark p-8 rounded-3xl shadow-2xl">

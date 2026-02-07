@@ -73,11 +73,11 @@ const HomeView: React.FC<HomeViewProps> = ({ onSelectVendor, user }) => {
               <button 
                 key={cat.label} 
                 type="button"
-                onClick={() => {
-                  console.log('Category clicked:', cat.label);
-                  setSelectedCategory(selectedCategory === cat.label ? null : cat.label);
+                onClick={(e) => {
+                  e.preventDefault();
+                  setSelectedCategory(prev => prev === cat.label ? null : cat.label);
                 }}
-                className="flex flex-col items-center gap-2 group cursor-pointer outline-none relative"
+                className="flex flex-col items-center gap-2 group cursor-pointer outline-none relative z-10"
               >
                 <div className={`w-full aspect-square flex items-center justify-center rounded-2xl border transition-all duration-300 pointer-events-none ${
                   selectedCategory === cat.label 
@@ -88,7 +88,7 @@ const HomeView: React.FC<HomeViewProps> = ({ onSelectVendor, user }) => {
                     selectedCategory === cat.label ? 'text-background-dark font-bold' : 'text-primary'
                   }`}>{cat.icon}</span>
                 </div>
-                <span className={`text-[10px] font-bold text-center uppercase tracking-tighter transition-colors ${
+                <span className={`text-[10px] font-bold text-center uppercase tracking-tighter transition-colors pointer-events-none ${
                   selectedCategory === cat.label ? 'text-primary' : 'text-slate-400'
                 }`}>{cat.label}</span>
               </button>

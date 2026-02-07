@@ -1,5 +1,6 @@
 
 import React from 'react';
+import Logo from '../components/Logo';
 
 interface ProfileViewProps {
   user: { name: string; email: string; avatar: string };
@@ -13,15 +14,16 @@ const ProfileView: React.FC<ProfileViewProps> = ({ user, isVendor, onToggleMode,
     <div className="flex flex-col min-h-screen bg-background-dark pb-32">
       {/* Header */}
       <div className="p-6 pt-12 text-center border-b border-white/5 bg-card-dark/30">
-        <div className="relative inline-block">
-          <div className="size-24 rounded-full border-4 border-primary p-1 overflow-hidden mx-auto shadow-2xl shadow-primary/20">
+        <div className="relative inline-block mb-4">
+          <Logo size={50} className="mx-auto opacity-50 absolute -top-8 left-1/2 -translate-x-1/2" />
+          <div className="size-24 rounded-full border-4 border-primary p-1 overflow-hidden mx-auto shadow-2xl shadow-primary/20 relative z-10">
             <img src={user.avatar} alt={user.name} className="w-full h-full object-cover rounded-full" />
           </div>
-          <div className="absolute bottom-0 right-0 size-8 bg-primary rounded-full flex items-center justify-center border-4 border-background-dark">
+          <div className="absolute bottom-0 right-0 size-8 bg-primary rounded-full flex items-center justify-center border-4 border-background-dark z-20">
             <span className="material-symbols-outlined text-background-dark text-lg font-bold">edit</span>
           </div>
         </div>
-        <h2 className="mt-4 text-2xl font-black text-white">{user.name}</h2>
+        <h2 className="text-2xl font-black text-white">{user.name}</h2>
         <p className="text-slate-400 font-medium">{user.email}</p>
         
         <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
@@ -88,9 +90,12 @@ const ProfileView: React.FC<ProfileViewProps> = ({ user, isVendor, onToggleMode,
           <span>Logout Account</span>
         </button>
 
-        <p className="text-center text-[10px] text-slate-600 font-bold uppercase tracking-widest mt-4">
-          Udaan Version 1.2.0 • Build 8492
-        </p>
+        <div className="flex flex-col items-center gap-2 mt-8 opacity-30">
+          <Logo size={30} />
+          <p className="text-center text-[10px] text-slate-600 font-bold uppercase tracking-widest">
+            Udaan Version 1.2.0 • Build 8492
+          </p>
+        </div>
       </main>
     </div>
   );
